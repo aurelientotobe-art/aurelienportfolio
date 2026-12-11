@@ -59,6 +59,50 @@
   let startMob = () => {};
   if (mob) {
     document.querySelectorAll('.stage .t br, .stage .ul br').forEach(b => b.replaceWith(' '));
+    document.querySelectorAll('.stage > p.t:not(.sy-m)').forEach(el => { if (/^0\d$/.test(el.textContent.trim())) el.classList.add('m-num'); });
+    document.querySelectorAll('.hd.r1').forEach(el => { el.textContent = el.textContent.replace(/\s+(\d+) \/ 19/, ' — $1/19'); });
+    document.querySelectorAll('.stage').forEach(stage => {
+      const kids = () => [...stage.children];
+      // Visuels regroupés dans un carrousel à glisser
+      const cards = kids().filter(el => el.classList.contains('card'));
+      if (cards.length) {
+        const rail = document.createElement('div');
+        rail.className = 'm-rail' + (cards.length === 1 ? ' one' : '');
+        cards[0].before(rail);
+        cards.forEach(c => {
+          const it = document.createElement('figure');
+          it.className = 'm-item';
+          const cap = c.nextElementSibling;
+          rail.appendChild(it); it.appendChild(c);
+          if (cap && cap.matches('.lh14')) it.appendChild(cap);
+        });
+        if (cards.length > 1) {
+          const hint = document.createElement('p');
+          hint.className = 'm-hint';
+          hint.textContent = `${cards.length} visuels · glisse →`;
+          rail.after(hint);
+        }
+      }
+      // Paires libellé / valeur (même ligne dans la maquette)
+      if (stage.closest('#accueil')) return;
+      kids().forEach(el => {
+        const nx = el.nextElementSibling;
+        if (!nx || !el.matches('.t:not(.sy):not(.sy-m):not(.hd)') || !nx.matches('.t:not(.hd)') || !el.style.top || el.style.top !== nx.style.top) return;
+        const row = document.createElement('div');
+        row.className = 'm-row';
+        el.before(row); row.append(el, nx);
+      });
+      // Étapes et chiffres numérotés en cartes
+      kids().forEach(el => {
+        if (!el.matches('.sy-m') || !/^\+?\d+$/.test(el.textContent.trim())) return;
+        const box = document.createElement('div');
+        box.className = 'm-step' + (el.querySelector('.count') ? ' stat' : '');
+        el.before(box);
+        let n = el.nextElementSibling;
+        box.appendChild(el);
+        while (n && n.matches('.t:not(.sy):not(.sy-m):not(.hd)') && !n.matches('.lh15.w[style*="width:627px"]')) { const nn = n.nextElementSibling; box.appendChild(n); n = nn; }
+      });
+    });
     document.querySelectorAll('.rv').forEach(el => { el.style.transitionDelay = '0ms'; });
     startMob = () => {
       const io2 = new IntersectionObserver(entries => entries.forEach(en => {
@@ -156,7 +200,7 @@
   const infoOf = c => {
     const file = srcOf(c).split('/').pop().split('?')[0];
     if (file.startsWith('logo-')) {
-      const n = LOGOS[[...c.parentNode.querySelectorAll('.card')].indexOf(c)];
+      const n = LOGOS[[...c.closest('.stage').querySelectorAll('.card')].indexOf(c)];
       return { cat: 'Logotype', client: n, cadre: 'Commande client réelle', format: 'Logo + charte et fichiers sources', tools: ['Croquis à la main', 'Illustrator', 'Mockups'] };
     }
     return INFO[file] || {};
