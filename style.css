@@ -232,3 +232,90 @@ body.loading { overflow: hidden; }
 /* Le prototype Figma a déjà son propre cadre de téléphone */
 .pm-phone { height: 90vh; width: min(94vw, 620px); aspect-ratio: auto; padding: 0; background: transparent; box-shadow: none; border-radius: 0; }
 .pm-phone iframe { border-radius: 0; background: transparent; }
+
+/* ================= Téléphone : mise en page en colonne ================= */
+@media (max-width: 760px) {
+  body { padding-bottom: 80px; }
+  .slide { height: auto !important; overflow: visible; }
+  .stage { position: relative !important; width: auto !important; height: auto !important; transform: none !important; overflow: visible;
+    display: flex; flex-wrap: wrap; gap: 14px 12px; align-items: flex-start; padding: 64px 22px 24px; }
+  .stage::before, .stage::after { display: none; }
+  .stage > * { position: relative !important; left: auto !important; top: auto !important; right: auto !important;
+    width: auto !important; height: auto !important; flex: 0 0 100%; max-width: 100%; margin: 0; }
+  .stage .t { position: relative !important; left: auto !important; top: auto !important; width: auto !important; white-space: normal !important; }
+  .stage br { display: none; }
+
+  /* Décor masqué */
+  .stage > .a:not(.card), .halo, .box, .box + .num, .hd, .card + .lh14 { display: none !important; }
+
+  /* Typo */
+  .stage .t:not(.sy):not(.sy-m), .stage .ul { font-size: 16px !important; }
+  .stage .sy, .stage .sy .h { font-size: 40px !important; letter-spacing: -.02em !important; line-height: .95 !important; }
+  #accueil .sy, #koboon .sy { font-size: 60px !important; }
+  #contact .sy { font-size: 46px !important; }
+  .stage .sy-m { font-size: 34px !important; letter-spacing: -.02em !important; }
+  .ul .ti { font-size: 16px; } .ul .tx { font-size: 14px; }
+  .stage > .ul { padding-left: 22px; }
+
+  /* Images */
+  .img > img { position: static !important; width: 100% !important; height: auto !important; }
+  .stage > .mk { order: 10; margin: 10px -22px 0; max-width: none; flex-basis: calc(100% + 44px); }
+  #accueil .mk { order: -1; margin-top: -64px; }
+  .stage > .card { flex: 0 0 calc(50% - 6px); }
+  .stage > .a.card { aspect-ratio: 583 / 960; }
+  #ciao .card { flex-basis: 100%; }
+  .in .rv.card:hover, .in .card:hover { transform: none; box-shadow: none; }
+
+  /* Éléments en ligne */
+  .stage > .pill, .stage > .status, .stage > .num, .stage > .proto-btn { flex: 0 0 auto; }
+  .stage > .num + .t { flex: 1 1 calc(100% - 50px); }
+  #madagascar .status, #madagascar .proto-btn { order: 5; }
+  .stage > a:not(.ccard) { display: flex; gap: 14px; align-items: baseline; }
+  .stage > a:not(.ccard) .t { font-size: 18px !important; }
+
+  /* Prototype : écrans en défilement horizontal */
+  .proto-zone { overflow-x: auto !important; border-radius: 14px; -webkit-overflow-scrolling: touch; }
+  .proto-zone > img { width: 820px !important; max-width: none; }
+  .proto-hint, .proto-zone::after { display: none; }
+  .proto-zone ~ .t { flex: 0 0 auto; font-size: 13px !important; color: #f6efeab3; }
+
+  /* Contact */
+  .ccard { padding: 18px 20px; }
+  .ccard .k, .ccard .v { position: static; display: block; }
+  .ccard .v { font-size: 20px !important; margin-top: 6px; }
+
+  /* Barre d'actions */
+  .cta { bottom: 12px; gap: 6px; padding: 6px; max-width: calc(100vw - 20px); }
+  .btn { padding: 10px 14px; font-size: 14px; }
+  .btn svg { width: 16px; height: 16px; }
+  .cta .btn:last-child { display: none; }
+}
+@media (max-width: 760px) {
+  .rv.in { opacity: 1; transform: none; }
+  .rv.ttl.in { clip-path: inset(-10% -5% -20% -5%); }
+}
+@media (max-width: 760px) {
+  html, body { overflow-x: hidden; }
+  .stage .sy, .stage .sy .h { font-size: min(9vw, 40px) !important; }
+  #accueil .sy { font-size: 13vw !important; white-space: nowrap !important; }
+  #koboon .sy { font-size: 15vw !important; }
+  #contact .sy { font-size: 10.5vw !important; }
+}
+@media (max-width: 760px) {
+  #accueil .sy { font-size: 11.5vw !important; }
+  .stage br { display: initial; }
+}
+@media (max-width: 760px) {
+  .stage .sy, .stage .sy .h { font-size: min(8.2vw, 40px) !important; }
+  .stage > .sy { margin-bottom: 8px; }
+  #accueil .sy { font-size: 10.5vw !important; margin-bottom: 0; }
+  #koboon .sy { font-size: 12.5vw !important; }
+  .stage > .num { width: 28px !important; height: 28px !important; font-size: 15px; }
+}
+@media (max-width: 760px) {
+  .stage .sy, .stage .sy .h { font-size: min(7.3vw, 40px) !important; }
+  #accueil .sy { font-size: 10.5vw !important; }
+  #koboon .sy { font-size: 12.5vw !important; }
+  #contact .sy { font-size: 8.4vw !important; }
+}
+@media (max-width: 760px) { #accueil .sy { font-size: 9.6vw !important; } }

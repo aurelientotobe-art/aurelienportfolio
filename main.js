@@ -54,13 +54,28 @@
     s.classList.add('in');
     s.querySelectorAll('.count').forEach(runCount);
   };
+  // Téléphone : chaque élément apparaît quand il entre à l'écran
+  const mob = matchMedia('(max-width: 760px)').matches;
+  let startMob = () => {};
+  if (mob) {
+    document.querySelectorAll('.stage .t br, .stage .ul br').forEach(b => b.replaceWith(' '));
+    document.querySelectorAll('.rv').forEach(el => { el.style.transitionDelay = '0ms'; });
+    startMob = () => {
+      const io2 = new IntersectionObserver(entries => entries.forEach(en => {
+        if (!en.isIntersecting || en.target.classList.contains('in')) return;
+        en.target.classList.add('in');
+        en.target.querySelectorAll('.count').forEach(runCount);
+      }), { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('.rv, #accueil').forEach(el => io2.observe(el));
+    };
+  }
   const io = new IntersectionObserver(entries => {
     entries.forEach(en => {
       if (en.isIntersecting && en.intersectionRatio >= 0.18) { if (ready) show(en.target); }
       else if (!en.isIntersecting) en.target.classList.remove('in');
     });
   }, { threshold: [0, 0.18] });
-  slides.forEach(s => io.observe(s));
+  if (!mob) slides.forEach(s => io.observe(s));
 
   // Slide courante + barre de progression
   const bar = document.getElementById('bar');
@@ -97,6 +112,7 @@
     document.body.classList.remove('loading');
     setTimeout(() => {
       ready = true;
+      if (mob) return startMob();
       slides.forEach(s => { const r = s.getBoundingClientRect(); if (r.top < innerHeight * .82 && r.bottom > innerHeight * .18) show(s); });
     }, 350);
     setTimeout(() => intro.remove(), 1200);
