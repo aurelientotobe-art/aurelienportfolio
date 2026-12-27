@@ -1,6 +1,8 @@
 (() => {
   const root = document.documentElement;
   const slides = [...document.querySelectorAll('.slide')];
+  // En 3D, les pages d'un projet vivent dans sa fiche : elles sortent du défilement principal
+  const tops = slides.filter(s => !root.classList.contains('g3d') || !s.closest('.case'));
 
   // Échelle de l'artboard 1920×1080 sur la largeur de la fenêtre
   const fit = () => root.style.setProperty('--s', document.documentElement.clientWidth / 1920);
@@ -27,8 +29,8 @@
 
   // Navigation par points
   const nav = document.getElementById('nav');
-  const dots = slides.map((s, n) => {
-    if (!s.id) s.id = `slide-${n + 1}`;
+  slides.forEach((s, n) => { if (!s.id) s.id = `slide-${n + 1}`; });
+  const dots = tops.map((s, n) => {
     const a = document.createElement('a');
     a.href = `#${s.id}`;
     a.title = `${String(n + 1).padStart(2, '0')} · ${s.dataset.title}`;
@@ -60,7 +62,7 @@
   if (mob) {
     document.querySelectorAll('.stage .t br, .stage .ul br').forEach(b => b.replaceWith(' '));
     document.querySelectorAll('.stage > p.t:not(.sy-m)').forEach(el => { if (/^0\d$/.test(el.textContent.trim())) el.classList.add('m-num'); });
-    document.querySelectorAll('.hd.r1').forEach(el => { el.textContent = el.textContent.replace(/\s+(\d+) \/ 19/, ' — $1/19'); });
+    document.querySelectorAll('.hd.r1').forEach(el => { el.textContent = el.textContent.replace(/\s+(\d+) \/ (\d+)/, ' — $1/$2'); });
     document.querySelectorAll('.stage').forEach(stage => {
       const kids = () => [...stage.children];
       // Visuels regroupés dans un carrousel à glisser
@@ -126,7 +128,7 @@
   const onScroll = () => {
     const mid = scrollY + innerHeight / 2;
     let cur = 0;
-    slides.forEach((s, n) => { if (s.offsetTop <= mid) cur = n; });
+    tops.forEach((s, n) => { if (s.offsetTop <= mid) cur = n; });
     dots.forEach((d, n) => d.classList.toggle('cur', n === cur));
     slides.forEach(s => {
       const r = s.getBoundingClientRect();
@@ -237,14 +239,15 @@
       e.preventDefault();
       return;
     }
+    if (document.querySelector('.case.open')) return;
     const next = ['ArrowDown', 'ArrowRight', 'PageDown', ' '].includes(e.key);
     const prev = ['ArrowUp', 'ArrowLeft', 'PageUp'].includes(e.key);
     if (!next && !prev) return;
     e.preventDefault();
     const mid = scrollY + innerHeight / 2;
     let cur = 0;
-    slides.forEach((s, n) => { if (s.offsetTop <= mid) cur = n; });
-    const target = slides[Math.max(0, Math.min(slides.length - 1, cur + (next ? 1 : -1)))];
+    tops.forEach((s, n) => { if (s.offsetTop <= mid) cur = n; });
+    const target = tops[Math.max(0, Math.min(tops.length - 1, cur + (next ? 1 : -1)))];
     target.scrollIntoView({ behavior: 'smooth' });
   });
 })();

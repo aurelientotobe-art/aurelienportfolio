@@ -9,8 +9,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Syne:wght@500;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="galerie/galerie.css?v=3">
+<link rel="stylesheet" href="galerie/vivant.css?v=5">
+<script>/* parcours 3D si WebGL est disponible, sinon les pages restent à la suite */try{if(document.createElement("canvas").getContext("webgl2"))document.documentElement.classList.add("g3d")}catch(e){}</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
 <body>
+<canvas id="g3-canvas" aria-hidden="true"></canvas>
 <div class="bar" id="bar"></div>
 <nav class="nav" id="nav" aria-label="Slides"></nav>
 <div class="cta">
@@ -22,10 +27,16 @@
 <!-- 01 COUVERTURE -->
 <section class="slide" id="accueil" data-title="Couverture">
 <div class="stage">
-  <div class="img mk" style="left:0;top:-233px;width:1920px;height:1434px"><img src="img/cover.png" alt="Mockups de stories food"></div>
+  <div class="img mk cov" style="left:0;top:-233px;width:1920px;height:1434px"><img src="img/cover/fond.webp" alt="">
+    <a class="scr" href="#stories-food" aria-label="Bingsu sésame noir, voir les stories food" style="--l:6.273%;--t:26.172%;--w:15.455%;--h:47.352%;--sx:18%;--sy:26%;--r0:-38deg;--d:.32s;--f:7s;--a:.5deg;--z:-16"><span><i><img src="img/cover/ecran-1.webp" alt="" draggable="false"></i></span></a>
+    <a class="scr" href="#stories-food" aria-label="Maître Smash, voir les stories food" style="--l:23.000%;--t:26.415%;--w:15.273%;--h:46.987%;--sx:9%;--sy:14%;--r0:-24deg;--d:.16s;--f:8.5s;--a:-.45deg;--z:-9"><span><i><img src="img/cover/ecran-2.webp" alt="" draggable="false"></i></span></a>
+    <a class="scr" href="#stories-food" aria-label="Bingsu thé vert, voir les stories food" style="--l:39.727%;--t:22.885%;--w:20.636%;--h:54.291%;--sx:0%;--sy:5%;--r0:0deg;--d:0s;--f:9s;--a:.25deg;--z:12"><span><i><img src="img/cover/ecran-3.webp" alt="" draggable="false"></i></span></a>
+    <a class="scr" href="#koboon" aria-label="Menu enfant Koboon, voir le projet Koboon" style="--l:61.727%;--t:26.293%;--w:15.273%;--h:47.109%;--sx:-9%;--sy:14%;--r0:24deg;--d:.16s;--f:7.8s;--a:.45deg;--z:-9"><span><i><img src="img/cover/ecran-4.webp" alt="" draggable="false"></i></span></a>
+    <a class="scr" href="#stories-food" aria-label="Pizza Nutella, voir les stories food" style="--l:78.273%;--t:26.293%;--w:15.455%;--h:47.231%;--sx:-18%;--sy:26%;--r0:38deg;--d:.32s;--f:8.2s;--a:-.5deg;--z:-16"><span><i><img src="img/cover/ecran-5.webp" alt="" draggable="false"></i></span></a>
+  </div>
   <div class="a fb" style="left:0;top:-30px;width:1920px;height:206px"></div>
-  <div class="a ft" style="left:-30px;top:454px;width:1920px;height:626px"></div>
-  <div class="a ft" style="left:-30px;top:454px;width:1920px;height:626px"></div>
+  <div class="a ft" style="left:-30px;top:454px;width:1980px;height:626px"></div>
+  <div class="a ft" style="left:-30px;top:454px;width:1980px;height:626px"></div>
   <p class="t" style="left:120px;top:80px;font-size:20px;color:#f6efea99">Portfolio 2026</p>
   <p class="t" style="left:1354px;top:80px;font-size:20px;color:#f6efea99">Disponible pour une <span style="color:#f6efead6">alternance en Île-de-France</span></p>
   <h1 class="t sy" style="left:84px;top:635px;font-size:192px;line-height:.9;letter-spacing:-5.76px;color:var(--ink)">GRAPHIC</h1>
@@ -38,10 +49,10 @@
 </section>
 
 <!-- 02 À PROPOS -->
-<section class="slide" id="a-propos" data-title="À propos">
+<section class="slide d3" id="a-propos" data-title="À propos">
 <div class="stage">
   <p class="t hd l1">Aurélien Totobe, graphic designer</p>
-  <p class="t hd r1" style="white-space:pre">À propos   02 / 19</p>
+  <p class="t hd r1" style="white-space:pre">À propos</p>
   <div class="halo" style="left:1100px;top:300px;width:900px;height:800px"><img src="img/halo.svg" alt="" style="left:-15.56%;top:-17.5%;width:131.12%;height:135%"></div>
   <div class="t sy" style="left:120px;top:184px;font-size:65px;letter-spacing:-1.3px"><p class="h" style="margin:0">BONJOUR,</p><p class="h o" style="margin:0">JE SUIS AURÉLIEN.</p></div>
   <div class="t w" style="left:120px;top:352px;width:891px;font-size:26px;line-height:1.5;color:#f6efead9">
@@ -70,6 +81,27 @@
 </div>
 </section>
 
+<!-- GALERIE 3D (scène : blender/galerie.py, affichage : galerie/galerie.js) -->
+<section class="g3" id="galerie" aria-label="Galerie 3D des projets" hidden>
+<div class="g3-pin">
+  <div class="g3-load">0</div>
+  <div class="g3-ui g3-top"><span>Aurélien Totobe, graphic designer</span><a class="g3-skip" href="#contact">Passer la galerie</a></div>
+  <div class="g3-ui g3-caps">
+    <div class="g3-cap"><h2>STORIES<br><span class="o">FOOD</span></h2><p>Des stories sur-mesure pour la restauration : capter l'attention en quelques secondes.<small>Bigbang, Wamy’s, Cardi Street</small></p><a class="btn pri g3-open" href="#projet-food">Voir le projet</a></div>
+    <div class="g3-cap"><h2>KOBOON</h2><p>Feuille de bananier, tissu thaï, jaune de la marque et typographie condensée.<small>Street food thaï, Montpellier et Toulouse</small></p><a class="btn pri g3-open" href="#projet-koboon">Voir le projet</a></div>
+    <div class="g3-cap"><h2>AFFICHES<br><span class="o">FOOTBALL</span></h2><p>L'intensité des affiches de Ligue des Champions, dans une mise en scène nocturne.<small>What You Want, Cardi Street</small></p><a class="btn pri g3-open" href="#projet-foot">Voir le projet</a></div>
+    <div class="g3-cap"><h2>STORIES<br><span class="o">GRAPHIQUES</span></h2><p>La typographie et la mise en page font tout le travail.<small>Les Têtes Brûlées, Hanaa</small></p><a class="btn pri g3-open" href="#projet-graph">Voir le projet</a></div>
+    <div class="g3-cap"><h2>MADAGASCAR<br><span class="o">AIRLINES</span></h2><p>Une application de réservation, de l'écran de chargement au prochain voyage.<small>Projet personnel, Figma et Photoshop</small></p><a class="btn pri g3-open" href="#projet-mada">Voir le projet</a></div>
+    <div class="g3-cap"><h2>SILENCE<br><span class="o">DES SOURCES</span></h2><p>Comment le changement climatique aggrave la crise de l’eau et la pauvreté.<small>Datavisualisation, projet de 3e année</small></p><a class="btn pri g3-open" href="#projet-data">Voir le projet</a></div>
+    <div class="g3-cap"><h2>POST<br><span class="o">CIAO</span></h2><p>Un visuel moderne et dynamique, fidèle à l’univers de la marque.<small>Projet personnel, non commandité</small></p><a class="btn pri g3-open" href="#projet-ciao">Voir le projet</a></div>
+    <div class="g3-cap"><h2>LOGOTYPES</h2><p>Chaque logo est conçu comme une signature, du croquis au mockup.<small>MAD, Vaninaslight, Din’s Factory, Cocona</small></p><a class="btn pri g3-open" href="#projet-logo">Voir le projet</a></div>
+  </div>
+  <div class="g3-tip">Voir le projet</div>
+</div>
+</section>
+
+<!-- ========== PROJET : Stories food ========== -->
+<div class="case" id="case-food" data-key="food" role="dialog" aria-label="Stories food">
 <!-- 03 STORIES FOOD -->
 <section class="slide" id="stories-food" data-title="Stories food">
 <div class="stage">
@@ -82,7 +114,7 @@
   <div class="t sy" style="left:120px;top:240px;font-size:78px;letter-spacing:-1.56px"><p class="h" style="margin:0">STORIES</p><p class="h o" style="margin:0">FOOD</p></div>
   <p class="t lh15" style="left:120px;top:426px;font-size:22px;color:#f6efeacc">Création de formats stories sur-mesure pour le secteur<br>de la restauration rapide et traditionnelle.<br><b class="bd">L'enjeu</b> : capter l'attention en quelques secondes tout<br>en respectant strictement l'univers visuel de chaque enseigne.</p>
   <p class="t hd l1">Aurélien Totobe, graphic designer</p>
-  <p class="t hd r1" style="white-space:pre">Stories food   03 / 19</p>
+  <p class="t hd r1" style="white-space:pre">Stories food   01 / 03</p>
 </div>
 </section>
 
@@ -90,7 +122,7 @@
 <section class="slide" data-title="Stories food à plat">
 <div class="stage">
   <p class="t hd l1">Aurélien Totobe, graphic designer</p>
-  <p class="t hd r1" style="white-space:pre">Stories food à plat   04 / 19</p>
+  <p class="t hd r1" style="white-space:pre">Stories food à plat   02 / 03</p>
   <p class="t lh15" style="left:120px;top:140px;font-size:20px;color:#f6efea8c">01</p>
   <div class="t sy" style="left:120px;top:170px"><p class="h" style="margin:0;font-size:64px">STORIES FOOD</p><p class="h o" style="margin:0;font-size:50px">À PLAT</p></div>
   <p class="t w lh15" style="left:1146px;top:162px;width:654px;font-size:20px;color:#f6efeacc">Réalisées en agence chez The Digital Lovers pour les comptes officiels des enseignes, ces stories Instagram au format 1080 × 1920 px s'adaptent aux codes de chaque marque, à l'image des deux premiers visuels déclinés sur un même principe graphique pour Bigbang.</p>
@@ -104,54 +136,6 @@
   <p class="t lh14" style="left:1140px;top:951px;font-size:17px;color:#f6efeaa6">Cardi Street · Pizza Nutella</p>
   <div class="img card" style="left:1480px;top:370px;width:320px;height:569px"><img src="img/food-gangs.jpg" alt="Wamy’s, Sandwichs"></div>
   <p class="t lh14" style="left:1480px;top:951px;font-size:17px;color:#f6efeaa6">Wamy’s - Sandwichs</p>
-</div>
-</section>
-
-<!-- 05 KOBOON -->
-<section class="slide" id="koboon" data-title="Koboon">
-<div class="stage">
-  <div class="img mk" style="left:285px;top:2px;width:1939px;height:1091px"><img src="img/mockup-koboon.png" alt="Mockups stories Koboon"></div>
-  <div class="a" style="left:-30px;top:0;width:1330px;height:1080px;background:linear-gradient(to right,#000000f2,#000000f2 12%,transparent)"></div>
-  <div class="a" style="left:0;top:0;width:1500px;height:1080px;background:linear-gradient(to right,#000000f2,#000000f2 12%,transparent)"></div>
-  <div class="a" style="left:0;top:0;width:1920px;height:240px;background:linear-gradient(to bottom,#000000bf,transparent)"></div>
-  <p class="t hd l1 lh15" style="color:#f6efeab3">Aurélien Totobe, graphic designer</p>
-  <p class="t hd r1 lh15" style="white-space:pre;color:#f6efeab3">Koboon, étude de cas   05 / 19</p>
-  <p class="t lh15" style="left:120px;top:520px;font-size:22px;color:#f6efea99">01</p>
-  <p class="t sy" style="left:110px;top:552px;font-size:176px;line-height:.9;letter-spacing:-5.28px">KO<span class="o">BOON</span></p>
-  <p class="t w lh15" style="left:120px;top:730px;width:620px;font-size:22px;color:#f6efeae0">Street food thaï à Montpellier et Toulouse. Une série de stories qui forme une <b class="bd">vraie identité</b> : feuille de bananier, tissu thaï, jaune de la marque et typographie condensée. Plats, déménagement, livraison, réouverture.</p>
-  <p class="t lh15" style="left:120px;top:882px;font-size:17px;color:#f6efea99">Alternance chez The Digital Lovers, Photoshop</p>
-</div>
-</section>
-
-<!-- 06 KOBOON ÉTUDE DE CAS -->
-<section class="slide" data-title="Koboon étude de cas">
-<div class="stage">
-  <p class="t hd l1">Aurélien Totobe, graphic designer</p>
-  <p class="t hd r1" style="white-space:pre">Koboon étude de cas   06 / 19</p>
-  <p class="t lh15" style="left:120px;top:140px;font-size:20px;color:#f6efea8c">01</p>
-  <div class="t sy" style="left:120px;top:170px;font-size:60px"><p class="h" style="margin:0">KOBOON</p><p class="h o" style="margin:0">ÉTUDE DE CAS</p></div>
-  <p class="t sb lh15" style="left:120px;top:360px;font-size:18px">Brief</p>
-  <p class="t w lh15" style="left:340px;top:360px;width:520px;font-size:18px;color:#f6efead1">Mettre en avant les plats de Koboon et ses actualités (déménagement, livraison, réouverture) en stories Instagram.</p>
-  <p class="t xb lh15" style="left:120px;top:436px;font-size:18px">Rôle</p>
-  <p class="t w xb lh15" style="left:340px;top:436px;width:520px;font-size:18px;color:#f6efead1">Graphiste en alternance chez The Digital Lovers : direction artistique de la série, retouche et montage.</p>
-  <p class="t sb lh15" style="left:120px;top:512px;font-size:18px">Contraintes</p>
-  <p class="t lh15" style="left:340px;top:512px;font-size:18px;color:#f6efead1">Photos des plats fournies par l’agence TDL<br>Format story 1080 × 1920.</p>
-  <p class="t xb lh15" style="left:120px;top:588px;font-size:18px">Recherches</p>
-  <p class="t w xb lh15" style="left:340px;top:588px;width:520px;font-size:18px;color:#f6efead1">Références Pinterest et stories de restaurants du secteur.</p>
-  <p class="t sb lh15" style="left:120px;top:637px;font-size:18px">Choix graphiques</p>
-  <p class="t w lh15" style="left:340px;top:637px;width:520px;font-size:18px;color:#f6efead1">Feuille de bananier, texture tissu thaï, jaune de la marque, typographie condensée, nom répété en motif.</p>
-  <p class="t xb lh15" style="left:120px;top:713px;font-size:18px">Livrables</p>
-  <p class="t w xb lh15" style="left:340px;top:713px;width:520px;font-size:18px;color:#f6efead1">Série de stories : plats, menu enfant, horaires, livraison, déménagement, réouverture.</p>
-  <p class="t sb lh15" style="left:120px;top:789px;font-size:18px">Cible · Problème</p>
-  <p class="t w lh15" style="left:340px;top:789px;width:520px;font-size:18px;color:#f6efead1">Le défi était de trouver une composition différente pour mieux mettre le plat en valeur.</p>
-  <p class="t xb lh15" style="left:120px;top:855px;font-size:18px">Résultats</p>
-  <p class="t w xb lh15" style="left:340px;top:855px;width:520px;font-size:18px;color:#f6efead1">Les stories ont été validées puis publiées sur le compte Instagram de Koboon.</p>
-  <div class="img card" style="left:945px;top:358px;width:276px;height:491px"><img src="img/koboon-1.jpg" alt="Koboon, ouverture Montpellier"></div>
-  <p class="t lh14" style="left:955px;top:877px;font-size:17px;color:#f6efeaa6">Ouverture Montpellier</p>
-  <div class="img card" style="left:1242px;top:358px;width:276px;height:491px"><img src="img/koboon-2.jpg" alt="Koboon, Massaman"></div>
-  <p class="t lh14" style="left:1245px;top:877px;font-size:17px;color:#f6efeaa6">Plat · Massaman</p>
-  <div class="img card" style="left:1538px;top:358px;width:276px;height:491px"><img src="img/koboon-3.jpg" alt="Koboon, Wok au curry vert"></div>
-  <p class="t lh14" style="left:1535px;top:877px;font-size:17px;color:#f6efeaa6">Plat · Wok au curry vert</p>
 </div>
 </section>
 
@@ -182,8 +166,61 @@
   <div class="img mk" style="left:1000px;top:0;width:920px;height:1080px"><img src="img/mockup-koboon-process.png" alt="Mockups Koboon"></div>
   <div class="a fr" style="left:950px;top:0;width:326px;height:1080px"></div>
   <p class="t hd l1">Aurélien Totobe, graphic designer</p>
-  <p class="t hd r1" style="white-space:pre">Stories food, processus   07 / 19</p>
+  <p class="t hd r1" style="white-space:pre">Stories food, processus   03 / 03</p>
   <div class="halo" style="left:-545px;top:723px;width:900px;height:800px"><img src="img/halo.svg" alt="" style="left:-15.56%;top:-17.5%;width:131.12%;height:135%"></div>
+</div>
+</section>
+
+<div class="case-bar"><a class="btn pri" data-back href="#galerie"><span aria-hidden="true">←</span> Galerie</a><span class="case-name">Stories food</span><a class="btn" data-next href="#projet-koboon"><span class="case-nx">Koboon</span> <span aria-hidden="true">→</span></a></div>
+</div>
+
+<!-- ========== PROJET : Koboon ========== -->
+<div class="case" id="case-koboon" data-key="koboon" role="dialog" aria-label="Koboon">
+<!-- 05 KOBOON -->
+<section class="slide" id="koboon" data-title="Koboon">
+<div class="stage">
+  <div class="img mk" style="left:285px;top:2px;width:1939px;height:1091px"><img src="img/mockup-koboon.png" alt="Mockups stories Koboon"></div>
+  <div class="a" style="left:-30px;top:0;width:1330px;height:1080px;background:linear-gradient(to right,#000000f2,#000000f2 12%,transparent)"></div>
+  <div class="a" style="left:0;top:0;width:1500px;height:1080px;background:linear-gradient(to right,#000000f2,#000000f2 12%,transparent)"></div>
+  <div class="a" style="left:0;top:0;width:1920px;height:240px;background:linear-gradient(to bottom,#000000bf,transparent)"></div>
+  <p class="t hd l1 lh15" style="color:#f6efeab3">Aurélien Totobe, graphic designer</p>
+  <p class="t hd r1 lh15" style="white-space:pre;color:#f6efeab3">Koboon, étude de cas   01 / 03</p>
+  <p class="t lh15" style="left:120px;top:520px;font-size:22px;color:#f6efea99">01</p>
+  <p class="t sy" style="left:110px;top:552px;font-size:176px;line-height:.9;letter-spacing:-5.28px">KO<span class="o">BOON</span></p>
+  <p class="t w lh15" style="left:120px;top:730px;width:620px;font-size:22px;color:#f6efeae0">Street food thaï à Montpellier et Toulouse. Une série de stories qui forme une <b class="bd">vraie identité</b> : feuille de bananier, tissu thaï, jaune de la marque et typographie condensée. Plats, déménagement, livraison, réouverture.</p>
+  <p class="t lh15" style="left:120px;top:882px;font-size:17px;color:#f6efea99">Alternance chez The Digital Lovers, Photoshop</p>
+</div>
+</section>
+
+<!-- 06 KOBOON ÉTUDE DE CAS -->
+<section class="slide" data-title="Koboon étude de cas">
+<div class="stage">
+  <p class="t hd l1">Aurélien Totobe, graphic designer</p>
+  <p class="t hd r1" style="white-space:pre">Koboon étude de cas   02 / 03</p>
+  <p class="t lh15" style="left:120px;top:140px;font-size:20px;color:#f6efea8c">01</p>
+  <div class="t sy" style="left:120px;top:170px;font-size:60px"><p class="h" style="margin:0">KOBOON</p><p class="h o" style="margin:0">ÉTUDE DE CAS</p></div>
+  <p class="t sb lh15" style="left:120px;top:360px;font-size:18px">Brief</p>
+  <p class="t w lh15" style="left:340px;top:360px;width:520px;font-size:18px;color:#f6efead1">Mettre en avant les plats de Koboon et ses actualités (déménagement, livraison, réouverture) en stories Instagram.</p>
+  <p class="t xb lh15" style="left:120px;top:436px;font-size:18px">Rôle</p>
+  <p class="t w xb lh15" style="left:340px;top:436px;width:520px;font-size:18px;color:#f6efead1">Graphiste en alternance chez The Digital Lovers : direction artistique de la série, retouche et montage.</p>
+  <p class="t sb lh15" style="left:120px;top:512px;font-size:18px">Contraintes</p>
+  <p class="t lh15" style="left:340px;top:512px;font-size:18px;color:#f6efead1">Photos des plats fournies par l’agence TDL<br>Format story 1080 × 1920.</p>
+  <p class="t xb lh15" style="left:120px;top:588px;font-size:18px">Recherches</p>
+  <p class="t w xb lh15" style="left:340px;top:588px;width:520px;font-size:18px;color:#f6efead1">Références Pinterest et stories de restaurants du secteur.</p>
+  <p class="t sb lh15" style="left:120px;top:637px;font-size:18px">Choix graphiques</p>
+  <p class="t w lh15" style="left:340px;top:637px;width:520px;font-size:18px;color:#f6efead1">Feuille de bananier, texture tissu thaï, jaune de la marque, typographie condensée, nom répété en motif.</p>
+  <p class="t xb lh15" style="left:120px;top:713px;font-size:18px">Livrables</p>
+  <p class="t w xb lh15" style="left:340px;top:713px;width:520px;font-size:18px;color:#f6efead1">Série de stories : plats, menu enfant, horaires, livraison, déménagement, réouverture.</p>
+  <p class="t sb lh15" style="left:120px;top:789px;font-size:18px">Cible · Problème</p>
+  <p class="t w lh15" style="left:340px;top:789px;width:520px;font-size:18px;color:#f6efead1">Le défi était de trouver une composition différente pour mieux mettre le plat en valeur.</p>
+  <p class="t xb lh15" style="left:120px;top:855px;font-size:18px">Résultats</p>
+  <p class="t w xb lh15" style="left:340px;top:855px;width:520px;font-size:18px;color:#f6efead1">Les stories ont été validées puis publiées sur le compte Instagram de Koboon.</p>
+  <div class="img card" style="left:945px;top:358px;width:276px;height:491px"><img src="img/koboon-1.jpg" alt="Koboon, ouverture Montpellier"></div>
+  <p class="t lh14" style="left:955px;top:877px;font-size:17px;color:#f6efeaa6">Ouverture Montpellier</p>
+  <div class="img card" style="left:1242px;top:358px;width:276px;height:491px"><img src="img/koboon-2.jpg" alt="Koboon, Massaman"></div>
+  <p class="t lh14" style="left:1245px;top:877px;font-size:17px;color:#f6efeaa6">Plat · Massaman</p>
+  <div class="img card" style="left:1538px;top:358px;width:276px;height:491px"><img src="img/koboon-3.jpg" alt="Koboon, Wok au curry vert"></div>
+  <p class="t lh14" style="left:1535px;top:877px;font-size:17px;color:#f6efeaa6">Plat · Wok au curry vert</p>
 </div>
 </section>
 
@@ -192,7 +229,7 @@
 <div class="stage">
   <div class="halo" style="left:860px;top:120px;width:1100px;height:1000px"><img src="img/halo-big.svg" alt="" style="left:-12.73%;top:-14%;width:125.46%;height:128%"></div>
   <p class="t hd l1">Aurélien Totobe, graphic designer</p>
-  <p class="t hd r1" style="white-space:pre">Méthode Photoshop   08 / 19</p>
+  <p class="t hd r1" style="white-space:pre">Méthode Photoshop   03 / 03</p>
   <div class="t sy" style="left:120px;top:170px;font-size:55px"><p class="h" style="margin:0">MA MÉTHODE</p><p class="h o" style="margin:0">SUR PHOTOSHOP</p></div>
   <p class="t w lh15" style="left:120px;top:314px;width:640px;font-size:20px;color:#f6efead9">Voici un exemples d’un de mes calques d’une de mes stories Koboon. Je construis chaque visuel avec des calques non destructifs et je m’appuie beaucoup sur les styles de calque : ils donnent du relief et de la profondeur sans abîmer l’image d’origine, et je peux les ajuster à tout moment.</p>
   <span class="num" style="left:120px;top:478px">1</span>
@@ -216,6 +253,11 @@
 </div>
 </section>
 
+<div class="case-bar"><a class="btn pri" data-back href="#galerie"><span aria-hidden="true">←</span> Galerie</a><span class="case-name">Koboon</span><a class="btn" data-next href="#projet-foot"><span class="case-nx">Affiches football</span> <span aria-hidden="true">→</span></a></div>
+</div>
+
+<!-- ========== PROJET : Affiches football ========== -->
+<div class="case" id="case-foot" data-key="foot" role="dialog" aria-label="Affiches football">
 <!-- 09 AFFICHES FOOTBALL -->
 <section class="slide" id="affiches-football" data-title="Affiches football">
 <div class="stage">
@@ -223,7 +265,7 @@
   <div class="a fr" style="left:530px;top:0;width:365px;height:1080px"></div>
   <div class="a" style="left:560px;top:0;width:1360px;height:220px;background:linear-gradient(to bottom,#000000b3,transparent)"></div>
   <p class="t hd l1">Aurélien Totobe, graphic designer</p>
-  <p class="t hd r1" style="white-space:pre">Affiches football   09 / 19</p>
+  <p class="t hd r1" style="white-space:pre">Affiches football   01 / 02</p>
   <p class="t" style="left:120px;top:150px;font-size:22px;color:#f6efea8c">02</p>
   <div class="t sy" style="left:120px;top:184px;font-size:63px;letter-spacing:-1.26px"><p class="h" style="margin:0">AFFICHES</p><p class="h o" style="margin:0">FOOTBALL</p></div>
   <div class="t w" style="left:120px;top:340px;width:484px;color:#f6efeacc">
@@ -241,7 +283,7 @@
 <section class="slide" id="affiches" data-title="Affiches football à plat">
 <div class="stage">
   <p class="t hd l1">Aurélien Totobe, graphic designer</p>
-  <p class="t hd r1" style="white-space:pre">Affiches football à plat   10 / 19</p>
+  <p class="t hd r1" style="white-space:pre">Affiches football à plat   02 / 02</p>
   <p class="t lh15" style="left:120px;top:140px;font-size:20px;color:#f6efea8c">02</p>
   <div class="t sy" style="left:120px;top:170px"><p class="h" style="margin:0;font-size:53px">AFFICHES FOOTBALL</p><p class="h o" style="margin:0;font-size:50px">À PLAT</p></div>
   <p class="t w lh15" style="left:1180px;top:180px;width:620px;font-size:20px;color:#f6efeacc">Les affiches côte à côte, au même format, pour comparer les directions : billetterie, diffusion de matchs, grands événements.</p>
@@ -259,6 +301,11 @@
 </div>
 </section>
 
+<div class="case-bar"><a class="btn pri" data-back href="#galerie"><span aria-hidden="true">←</span> Galerie</a><span class="case-name">Affiches football</span><a class="btn" data-next href="#projet-graph"><span class="case-nx">Stories graphiques</span> <span aria-hidden="true">→</span></a></div>
+</div>
+
+<!-- ========== PROJET : Stories graphiques ========== -->
+<div class="case" id="case-graph" data-key="graph" role="dialog" aria-label="Stories graphiques">
 <!-- 11 STORIES GRAPHIQUES -->
 <section class="slide" id="stories-graphiques" data-title="Stories graphiques">
 <div class="stage">
@@ -272,7 +319,7 @@
   <div class="img mk" style="left:840px;top:0;width:1080px;height:1080px"><img src="img/mockup-graph.png" alt="Mockups stories graphiques"></div>
   <div class="a fr" style="left:810px;top:0;width:322px;height:1080px"></div>
   <p class="t hd l1">Aurélien Totobe, graphic designer</p>
-  <p class="t hd r1" style="white-space:pre">Stories graphiques   11 / 19</p>
+  <p class="t hd r1" style="white-space:pre">Stories graphiques   01 / 02</p>
 </div>
 </section>
 
@@ -280,7 +327,7 @@
 <section class="slide" data-title="Stories graphiques à plat">
 <div class="stage">
   <p class="t hd l1">Aurélien Totobe, graphic designer</p>
-  <p class="t hd r1" style="white-space:pre">Stories graphiques à plat   12 / 19</p>
+  <p class="t hd r1" style="white-space:pre">Stories graphiques à plat   02 / 02</p>
   <p class="t lh15" style="left:120px;top:140px;font-size:20px;color:#f6efea8c">03</p>
   <div class="t sy" style="left:120px;top:170px"><p class="h" style="margin:0;font-size:64px">STORIES GRAPHIQUES</p><p class="h o" style="margin:0;font-size:50px">À PLAT</p></div>
   <div class="img card" style="left:120px;top:330px;width:370px;height:658px"><img src="img/graph-1.png" alt="Les Têtes Brûlées, horaires"></div>
@@ -297,6 +344,11 @@
 </div>
 </section>
 
+<div class="case-bar"><a class="btn pri" data-back href="#galerie"><span aria-hidden="true">←</span> Galerie</a><span class="case-name">Stories graphiques</span><a class="btn" data-next href="#projet-mada"><span class="case-nx">Madagascar Airlines</span> <span aria-hidden="true">→</span></a></div>
+</div>
+
+<!-- ========== PROJET : Madagascar Airlines ========== -->
+<div class="case" id="case-mada" data-key="mada" role="dialog" aria-label="Madagascar Airlines">
 <!-- 13 SITE ET APPLICATION -->
 <section class="slide" id="madagascar" data-title="Site et application" style="background:#13120e">
 <div class="stage" style="background:#13120e">
@@ -307,7 +359,7 @@
   <div class="a" style="left:520px;top:50px;width:1500px;height:250px;background:linear-gradient(to bottom,#13120e,#13120e 12%,#13120e00)"></div>
   <div class="a" style="left:0;top:0;width:1920px;height:200px;background:linear-gradient(to bottom,#000000b3,transparent)"></div>
   <p class="t hd l1">Aurélien Totobe, graphic designer</p>
-  <p class="t hd r1" style="white-space:pre">Site et application   13 / 19</p>
+  <p class="t hd r1" style="white-space:pre">Site et application   01 / 02</p>
   <p class="t" style="left:120px;top:150px;font-size:22px;color:#f6efea8c">04</p>
   <div class="t sy" style="left:120px;top:184px;font-size:68px;letter-spacing:-1.36px"><p class="h" style="margin:0">SITE ET</p><p class="h o" style="margin:0">APPLICATION</p></div>
   <div class="t w" style="left:120px;top:342px;width:440px;color:#f6efeacc">
@@ -325,7 +377,7 @@
 <section class="slide" data-title="Madagascar parcours">
 <div class="stage">
   <p class="t hd l1">Aurélien Totobe, graphic designer</p>
-  <p class="t hd r1" style="white-space:pre">Madagascar parcours   14 / 19</p>
+  <p class="t hd r1" style="white-space:pre">Madagascar parcours   02 / 02</p>
   <p class="t lh15" style="left:120px;top:140px;font-size:20px;color:#f6efea8c">04</p>
   <div class="t sy" style="left:120px;top:170px;font-size:47px"><p class="h" style="margin:0">MADAGASCAR AIRLINES</p><p class="h o" style="margin:0">LE PARCOURS</p></div>
   <p class="t w lh15" style="left:1180px;top:180px;width:620px;font-size:20px;color:#f6efeacc">Interface sombre, accents vert et or repris du logo de la compagnie. Le parcours suit l’ordre d’usage, de l’ouverture de l’application au prochain voyage. Projet personnel, Figma et Photoshop.</p>
@@ -338,6 +390,11 @@
 </div>
 </section>
 
+<div class="case-bar"><a class="btn pri" data-back href="#galerie"><span aria-hidden="true">←</span> Galerie</a><span class="case-name">Madagascar Airlines</span><a class="btn" data-next href="#projet-data"><span class="case-nx">Silence des sources</span> <span aria-hidden="true">→</span></a></div>
+</div>
+
+<!-- ========== PROJET : Silence des sources ========== -->
+<div class="case" id="case-data" data-key="data" role="dialog" aria-label="Silence des sources">
 <!-- 15 DATAVISUALISATION -->
 <section class="slide" id="dataviz" data-title="Datavisualisation">
 <div class="stage">
@@ -351,7 +408,7 @@
   <div class="img mk" style="left:900px;top:0;width:1020px;height:1080px"><img src="img/mockup-dataviz.png" alt="Mockup de l'infographie"></div>
   <div class="a fr" style="left:870px;top:0;width:474px;height:1080px"></div>
   <p class="t hd l1">Aurélien Totobe, graphic designer</p>
-  <p class="t hd r1" style="white-space:pre">Datavisualisation   15 / 19</p>
+  <p class="t hd r1" style="white-space:pre">Datavisualisation   01 / 02</p>
   <div class="halo" style="left:-316px;top:848px;width:900px;height:800px"><img src="img/halo.svg" alt="" style="left:-15.56%;top:-17.5%;width:131.12%;height:135%"></div>
 </div>
 </section>
@@ -360,7 +417,7 @@
 <section class="slide" data-title="Datavisualisation à plat">
 <div class="stage">
   <p class="t hd l1">Aurélien Totobe, graphic designer</p>
-  <p class="t hd r1" style="white-space:pre">Datavisualisation à plat   16 / 19</p>
+  <p class="t hd r1" style="white-space:pre">Datavisualisation à plat   02 / 02</p>
   <div class="a card" role="img" aria-label="Infographie, partie 1" style="left:120px;top:60px;width:583px;height:960px;background:url(img/infographie.png) top/100% 200% no-repeat"></div>
   <div class="a card" role="img" aria-label="Infographie, partie 2" style="left:723px;top:60px;width:583px;height:960px;background:url(img/infographie.png) bottom/100% 200% no-repeat"></div>
   <p class="t lh15" style="left:1380px;top:140px;font-size:20px;color:#f6efea8c">05</p>
@@ -377,6 +434,11 @@
 </div>
 </section>
 
+<div class="case-bar"><a class="btn pri" data-back href="#galerie"><span aria-hidden="true">←</span> Galerie</a><span class="case-name">Silence des sources</span><a class="btn" data-next href="#projet-ciao"><span class="case-nx">Post CIAO</span> <span aria-hidden="true">→</span></a></div>
+</div>
+
+<!-- ========== PROJET : Post CIAO ========== -->
+<div class="case" id="case-ciao" data-key="ciao" role="dialog" aria-label="Post CIAO">
 <!-- 17 POST INSTAGRAM CIAO -->
 <section class="slide" id="ciao" data-title="Post Instagram CIAO">
 <div class="stage">
@@ -394,13 +456,18 @@
   <p class="t sb lh15" style="left:120px;top:702px;font-size:18px">Contexte</p>
   <p class="t w lh15" style="left:120px;top:740px;width:561px;font-size:18px;color:#f6efeab3">Projet personnel réalisé sous Photoshop, né d'un attrait particulier pour l'identité visuelle de CIAO, la force de son logo et la direction artistique de son site. Une démarche d'expérimentation visant à m'approprier et prolonger leurs codes graphiques.</p>
   <p class="t hd l1">Aurélien Totobe, graphic designer</p>
-  <p class="t hd r1" style="white-space:pre">Post Instagram   17 / 19</p>
+  <p class="t hd r1" style="white-space:pre">Post Instagram</p>
   <div class="img card" style="left:1000px;top:150px;width:800px;height:800px;border-radius:10px"><img src="img/ciao.jpg" alt="Post Instagram CIAO" style="border-radius:10px"></div>
   <span class="status" style="left:120px;top:990px">Projet personnel · non commandité</span>
   <p class="t lh15" style="left:120px;top:950px;font-size:18px;color:#f6efeabf">Format : post Instagram carré 1:1.</p>
 </div>
 </section>
 
+<div class="case-bar"><a class="btn pri" data-back href="#galerie"><span aria-hidden="true">←</span> Galerie</a><span class="case-name">Post CIAO</span><a class="btn" data-next href="#projet-logo"><span class="case-nx">Logotypes</span> <span aria-hidden="true">→</span></a></div>
+</div>
+
+<!-- ========== PROJET : Logotypes ========== -->
+<div class="case" id="case-logo" data-key="logo" role="dialog" aria-label="Logotypes">
 <!-- 18 LOGOTYPE -->
 <section class="slide" id="logotype" data-title="Logotype">
 <div class="stage">
@@ -422,7 +489,7 @@
   <p class="t w lh15" style="left:200px;top:803px;width:480px;font-size:17px;color:#f6efeab3">Le logo est testé sur mockup : gobelet, papeterie, sac, packaging.</p>
   <p class="t w lh15" style="left:120px;top:895px;width:627px;font-size:17px;color:#f6efea80">Trois commandes clients réelles (<b class="bd">MAD</b>, <b class="bd">Vaninaslight</b>, <b class="bd">Cocona</b>) menées de la prise de brief à la livraison des chartes et fichiers sources : trouver le juste équilibre entre l'exigence formelle, la lisibilité du signe et les attentes du client.</p>
   <p class="t hd l1">Aurélien Totobe, graphic designer</p>
-  <p class="t hd r1" style="white-space:pre">Logotype   18 / 19</p>
+  <p class="t hd r1" style="white-space:pre">Logotype</p>
   <div class="img card" style="left:760px;top:236px;width:512px;height:296px;border-radius:14px"><img src="img/logo-mad.png" alt="Logotype MAD"></div>
   <div class="img card" style="left:1281px;top:236px;width:512px;height:296px;border-radius:20px"><img src="img/logo-vaninaslight.png" alt="Logotype Vaninaslight"></div>
   <div class="img card" style="left:760px;top:540px;width:512px;height:296px;border-radius:14px"><img src="img/logo-dins.png" alt="Logotype Din’s Factory"></div>
@@ -430,8 +497,11 @@
 </div>
 </section>
 
+<div class="case-bar"><a class="btn pri" data-back href="#galerie"><span aria-hidden="true">←</span> Galerie</a><span class="case-name">Logotypes</span><a class="btn" data-next href="#projet-food"><span class="case-nx">Stories food</span> <span aria-hidden="true">→</span></a></div>
+</div>
+
 <!-- 19 CONTACT -->
-<section class="slide" id="contact" data-title="Contact">
+<section class="slide d3" id="contact" data-title="Contact">
 <div class="stage">
   <div class="halo" style="left:500px;top:350px;width:1000px;height:900px"><img src="img/halo-contact.svg" alt="" style="left:-14%;top:-15.56%;width:128%;height:131.12%"></div>
   <p class="t hd l1">Aurélien Totobe, graphic designer</p>
@@ -450,6 +520,8 @@
 </div>
 </section>
 
-<script src="main.js?v=8"></script>
+<script src="main.js?v=9"></script>
+<script src="galerie/vivant.js?v=1"></script>
+<script type="module" src="galerie/galerie.js?v=3" onerror="document.documentElement.classList.remove('g3d')"></script>
 </body>
 </html>
